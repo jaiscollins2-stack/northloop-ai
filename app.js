@@ -7,7 +7,7 @@ syncToggle();toggle?.addEventListener('click',()=>{root.dataset.theme=root.datas
 // Adaptive video: native HLS where available, hls.js elsewhere, MP4 fallback.
 const video=document.querySelector('#northloop-video'),status=document.querySelector('#video-status');
 if(video){
-  const src='assets/hls/master.m3u8';
+  const src='https://cdn.jsdelivr.net/gh/jaiscollins2-stack/northloop-ai@main/assets/hls/master.m3u8';
   const conn=navigator.connection||{};
   const startLevel=conn.saveData||/2g/.test(conn.effectiveType||'')?0:((conn.downlink||10)<2?0:(conn.downlink||10)<5?1:2);
   const labels=['360p','540p','720p'];
@@ -16,7 +16,7 @@ if(video){
     const hls=new Hls({startLevel,capLevelToPlayerSize:true});
     hls.loadSource(src);hls.attachMedia(video);
     if(status)status.textContent=`Auto quality · starting around ${labels[startLevel]} for your connection, adjusting as it plays.`;
-    hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal){hls.destroy();video.src='assets/northloop-30s-web.mp4';}});
+    hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal){hls.destroy();video.src='https://cdn.jsdelivr.net/gh/jaiscollins2-stack/northloop-ai@main/assets/northloop-30s-web.mp4';}});
   } else if(status)status.textContent='Lightweight version · loads only when you press play.';
 }
 
